@@ -3,211 +3,275 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photobooth Management System</title>
+    <title>Elite Photobooth Management</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap');
         
+        :root {
+            --gold: #D4AF37;
+            --dark-bg: #0f172a;
+            --glass: rgba(30, 41, 59, 0.7);
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background: #f8fafc;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a);
+            color: #f8fafc;
+            min-height: screen;
+        }
+
+        h1, h2, .premium-font {
+            font-family: 'Playfair Display', serif;
         }
 
         .glass-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
         }
 
-        .gradient-bg {
-            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        .gold-border {
+            border: 1px solid var(--gold);
         }
 
-        .timer-display {
-            font-variant-numeric: tabular-nums;
+        .gold-text {
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
         }
 
-        .animate-pulse-subtle {
-            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        .gold-gradient {
+            background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+        }
+
+        .gold-button {
+            background: linear-gradient(135deg, #D4AF37, #B38728);
+            color: #000;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gold-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+            filter: brightness(1.1);
         }
 
         #cameraPreview {
-            transform: scaleX(-1); /* Mirror effect */
-            border-radius: 1rem;
+            transform: scaleX(-1);
+            border-radius: 1.5rem;
             background: #000;
             width: 100%;
             aspect-ratio: 4/3;
             object-fit: cover;
+            border: 2px solid rgba(212, 175, 55, 0.2);
         }
 
         .photo-thumbnail {
             width: 100%;
             aspect-ratio: 1/1;
             object-fit: cover;
-            border-radius: 0.75rem;
-            transition: transform 0.2s;
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
         }
 
         .photo-thumbnail:hover {
-            transform: scale(1.05);
-            cursor: pointer;
+            transform: scale(1.05) rotate(2deg);
+            border-color: var(--gold);
         }
 
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: .8; }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .shimmer-text {
+            background: linear-gradient(90deg, #D4AF37, #f8fafc, #D4AF37);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
         }
     </style>
 </head>
-<body class="min-h-screen pb-20">
+<body class="pb-20">
 
-    <!-- Header -->
-    <header class="gradient-bg text-white py-8 mb-8 shadow-lg">
-        <div class="container mx-auto px-4 text-center">
-            <h1 class="text-3xl md:text-4xl font-bold mb-2">📸 Photobooth Studio Pro</h1>
-            <p class="opacity-90">Manajemen Antrean & Kamera Real-time</p>
+    <!-- Premium Header -->
+    <header class="py-12 mb-8 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute top-0 left-0 w-full h-full" style="background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');"></div>
+        </div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-3 tracking-tight shimmer-text">
+                ELITE PHOTOSTUDIO
+            </h1>
+            <p class="text-gray-400 uppercase tracking-[0.4em] text-xs font-light">The Private Experience — Management Console</p>
         </div>
     </header>
 
     <main class="container mx-auto px-4">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
             
             <!-- Left Column: Input & Stats -->
-            <div class="lg:col-span-3 space-y-6">
+            <div class="lg:col-span-3 space-y-8">
                 <!-- Add to Queue Form -->
-                <div class="glass-card p-6 rounded-2xl">
-                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                        <i class="fas fa-user-plus text-indigo-500"></i>
-                        Tambah Antrean
+                <div class="glass-card p-8 rounded-[2rem] relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gold opacity-5 rounded-full -mr-10 -mt-10"></div>
+                    <h2 class="text-xl font-bold mb-6 flex items-center gap-3 gold-text">
+                        <i class="fas fa-crown"></i>
+                        New Guest
                     </h2>
-                    <div class="space-y-4">
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Nama Pelanggan</label>
-                            <input type="text" id="customerName" placeholder="Nama..." 
-                                class="w-full px-4 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 outline-none transition-all">
+                    <div class="space-y-5">
+                        <div class="group">
+                            <label class="block text-[10px] uppercase tracking-widest text-gray-500 mb-2 font-bold">Guest Name</label>
+                            <input type="text" id="customerName" placeholder="Enter name..." 
+                                class="w-full bg-slate-800/50 px-5 py-3 rounded-2xl border border-white/5 focus:border-[#D4AF37] focus:ring-0 outline-none transition-all text-sm">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Durasi</label>
-                            <select id="sessionDuration" class="w-full px-4 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 outline-none">
-                                <option value="3">3 Menit</option>
-                                <option value="5" selected>5 Menit</option>
-                                <option value="10">10 Menit</option>
+                            <label class="block text-[10px] uppercase tracking-widest text-gray-500 mb-2 font-bold">Session Tier</label>
+                            <select id="sessionDuration" class="w-full bg-slate-800/50 px-5 py-3 rounded-2xl border border-white/5 focus:border-[#D4AF37] outline-none text-sm appearance-none">
+                                <option value="3">Bronze (3 Min)</option>
+                                <option value="5" selected>Silver (5 Min)</option>
+                                <option value="10">Gold (10 Min)</option>
+                                <option value="15">Platinum (15 Min)</option>
                             </select>
                         </div>
-                        <button onclick="addToQueue()" class="w-full gradient-bg text-white font-bold py-3 rounded-xl hover:opacity-90 transition-all transform active:scale-95">
-                            Daftarkan
+                        <button onclick="addToQueue()" class="w-full gold-button font-bold py-4 rounded-2xl text-xs uppercase tracking-widest mt-2">
+                            Add to Registry
                         </button>
                     </div>
                 </div>
 
-                <!-- Stats -->
+                <!-- Metrics -->
                 <div class="grid grid-cols-1 gap-4">
-                    <div class="glass-card p-4 rounded-2xl flex items-center justify-between">
+                    <div class="glass-card p-6 rounded-3xl flex items-center justify-between group hover:border-[#D4AF37]/30 transition-all">
                         <div>
-                            <p class="text-gray-500 text-xs uppercase font-bold">Antrean</p>
-                            <p id="totalQueue" class="text-2xl font-bold text-indigo-600">0</p>
+                            <p class="text-gray-500 text-[10px] uppercase tracking-widest font-bold">Waiting</p>
+                            <p id="totalQueue" class="text-3xl font-light mt-1">0</p>
                         </div>
-                        <i class="fas fa-users text-indigo-200 text-2xl"></i>
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center">
+                            <i class="fas fa-hourglass-half text-indigo-400"></i>
+                        </div>
                     </div>
-                    <div class="glass-card p-4 rounded-2xl flex items-center justify-between">
+                    <div class="glass-card p-6 rounded-3xl flex items-center justify-between group hover:border-[#D4AF37]/30 transition-all">
                         <div>
-                            <p class="text-gray-500 text-xs uppercase font-bold">Selesai</p>
-                            <p id="totalFinished" class="text-2xl font-bold text-green-600">0</p>
+                            <p class="text-gray-500 text-[10px] uppercase tracking-widest font-bold">Completed</p>
+                            <p id="totalFinished" class="text-3xl font-light mt-1 text-emerald-400">0</p>
                         </div>
-                        <i class="fas fa-check-double text-green-200 text-2xl"></i>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center">
+                            <i class="fas fa-check text-emerald-400"></i>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Center Column: Camera & Session -->
+            <!-- Center Column: Studio View -->
             <div class="lg:col-span-6">
-                <div class="glass-card rounded-3xl overflow-hidden flex flex-col border-2 border-indigo-100 min-h-[600px]">
-                    <div class="bg-indigo-50 p-4 flex justify-between items-center border-b border-indigo-100">
-                        <div class="flex items-center gap-2">
-                            <div id="statusDot" class="w-3 h-3 rounded-full bg-gray-400"></div>
-                            <span id="sessionStatus" class="text-indigo-800 text-xs font-bold uppercase tracking-wider">Standby</span>
+                <div class="glass-card rounded-[3rem] overflow-hidden flex flex-col border-white/5 min-h-[650px] relative">
+                    <!-- Session Header -->
+                    <div class="p-8 flex justify-between items-center bg-white/5">
+                        <div class="flex items-center gap-4">
+                            <div id="statusDot" class="w-2 h-2 rounded-full bg-gray-600 shadow-[0_0_10px_rgba(0,0,0,0.5)]"></div>
+                            <span id="sessionStatus" class="text-[10px] uppercase tracking-[0.3em] font-bold text-gray-400">Awaiting Signal</span>
                         </div>
-                        <div class="timer-display text-2xl font-bold text-indigo-600" id="timer">00:00</div>
+                        <div class="timer-display text-4xl font-light gold-text tracking-tighter" id="timer">00:00</div>
                     </div>
                     
-                    <div class="flex-grow p-6 flex flex-col items-center justify-center relative">
-                        <!-- Camera Preview Overlay -->
-                        <div id="noActiveSession" class="text-center py-20">
-                            <div class="w-24 h-24 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-6">
-                                <i class="fas fa-video-slash text-indigo-200 text-4xl"></i>
+                    <div class="flex-grow p-10 flex flex-col items-center justify-center relative">
+                        <!-- Idle State -->
+                        <div id="noActiveSession" class="text-center group">
+                            <div class="w-32 h-32 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-8 border border-white/5 group-hover:border-[#D4AF37]/30 transition-all duration-700">
+                                <i class="fas fa-camera-retro text-white/20 text-5xl group-hover:text-[#D4AF37]/50 transition-all"></i>
                             </div>
-                            <h3 class="text-xl font-bold text-gray-800">Siap Memulai?</h3>
-                            <p class="text-gray-500 max-w-xs mx-auto">Panggil antrean pertama untuk mengaktifkan kamera dan timer.</p>
+                            <h3 class="text-2xl premium-font mb-4">Studio Is Ready</h3>
+                            <p class="text-gray-500 text-sm font-light max-w-xs mx-auto leading-relaxed italic">Select the next guest from your registry to begin the luxury session.</p>
                         </div>
 
-                        <div id="activeSessionDisplay" class="hidden w-full space-y-4">
+                        <!-- Active Session -->
+                        <div id="activeSessionDisplay" class="hidden w-full space-y-8 animate-in fade-in duration-700">
                             <div class="relative group">
-                                <video id="cameraPreview" autoplay playsinline></video>
-                                <div class="absolute top-4 left-4 bg-black/50 text-white px-3 py-1 rounded-full text-sm backdrop-blur-sm">
-                                    <i class="fas fa-user mr-2"></i><span id="currentCustomerName">Nama</span>
+                                <!-- Luxury Lens Frame -->
+                                <div class="absolute -inset-1 bg-gradient-to-tr from-[#BF953F] to-[#AA771C] opacity-20 rounded-[2rem] blur-sm"></div>
+                                <video id="cameraPreview" autoplay playsinline class="relative z-10 shadow-2xl"></video>
+                                
+                                <div class="absolute top-6 left-6 z-20 bg-black/60 backdrop-blur-md px-5 py-2 rounded-full border border-white/10">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
+                                        <span id="currentCustomerName" class="text-xs font-semibold tracking-widest uppercase">Guest Name</span>
+                                    </div>
                                 </div>
+                                
                                 <!-- Flash Effect Overlay -->
-                                <div id="flashEffect" class="absolute inset-0 bg-white opacity-0 pointer-events-none transition-opacity duration-100 rounded-2xl"></div>
+                                <div id="flashEffect" class="absolute inset-0 bg-white opacity-0 pointer-events-none transition-opacity duration-75 z-30 rounded-[1.5rem]"></div>
                             </div>
 
-                            <div class="flex items-center justify-center gap-4">
-                                <button id="startBtn" onclick="toggleTimer()" class="flex-1 bg-emerald-500 text-white py-4 rounded-2xl font-bold hover:bg-emerald-600 transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-200">
-                                    <i class="fas fa-play"></i> <span id="startBtnText">Mulai Sesi</span>
+                            <div class="flex items-center justify-center gap-6">
+                                <button id="startBtn" onclick="toggleTimer()" class="flex-1 bg-white/5 border border-white/10 hover:border-[#D4AF37]/50 text-white py-5 rounded-2xl font-bold text-[10px] uppercase tracking-[0.2em] transition-all flex items-center justify-center gap-3 group">
+                                    <i class="fas fa-play text-[#D4AF37] group-hover:scale-110 transition-transform"></i> <span id="startBtnText">Initiate Session</span>
                                 </button>
                                 
-                                <button id="captureBtn" onclick="takePhoto()" disabled class="w-20 h-20 bg-white border-4 border-indigo-500 rounded-full flex items-center justify-center text-indigo-500 hover:bg-indigo-500 hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-xl">
-                                    <i class="fas fa-camera text-3xl"></i>
+                                <button id="captureBtn" onclick="takePhoto()" disabled class="w-24 h-24 bg-white/10 border-2 border-white/20 rounded-full flex items-center justify-center text-white hover:border-[#D4AF37] hover:bg-white/5 transition-all disabled:opacity-20 disabled:cursor-not-allowed group shadow-2xl">
+                                    <div class="w-16 h-16 border-4 border-[#D4AF37] rounded-full flex items-center justify-center group-active:scale-90 transition-transform">
+                                        <i class="fas fa-camera text-2xl gold-text"></i>
+                                    </div>
                                 </button>
 
-                                <button onclick="finishSession()" class="flex-1 bg-gray-800 text-white py-4 rounded-2xl font-bold hover:bg-black transition-all flex items-center justify-center gap-2">
-                                    <i class="fas fa-stop"></i> Selesai
+                                <button onclick="finishSession()" class="flex-1 bg-white/5 border border-white/10 hover:border-red-500/50 text-white py-5 rounded-2xl font-bold text-[10px] uppercase tracking-[0.2em] transition-all flex items-center justify-center gap-3">
+                                    <i class="fas fa-power-off text-red-500"></i> Terminate
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <div class="p-4 bg-gray-50">
-                        <button id="nextBtn" onclick="nextInQueue()" class="w-full bg-white border-2 border-indigo-500 text-indigo-600 font-bold py-3 rounded-xl hover:bg-indigo-50 transition-all flex items-center justify-center gap-2">
-                            Panggil Antrean Berikutnya <i class="fas fa-arrow-right"></i>
+                    <!-- Paging Button -->
+                    <div class="p-6">
+                        <button id="nextBtn" onclick="nextInQueue()" class="w-full bg-transparent border border-[#D4AF37]/50 text-[#D4AF37] font-bold py-4 rounded-2xl hover:bg-[#D4AF37] hover:text-black transition-all text-[10px] uppercase tracking-[0.3em] flex items-center justify-center gap-4">
+                            Summon Next Guest <i class="fas fa-chevron-right text-xs"></i>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Right Column: Queue List -->
+            <!-- Right Column: Queue -->
             <div class="lg:col-span-3">
-                <div class="glass-card rounded-2xl h-full flex flex-col">
-                    <div class="p-5 border-b border-gray-100 font-bold text-gray-800 flex justify-between items-center">
-                        Daftar Tunggu
-                        <span class="text-xs font-normal text-gray-400">Terbaru</span>
+                <div class="glass-card rounded-[2.5rem] h-full flex flex-col relative overflow-hidden">
+                    <div class="p-8 border-b border-white/5 flex justify-between items-center">
+                        <span class="text-[10px] uppercase tracking-[0.3em] font-extrabold text-gray-400">Registry</span>
+                        <div class="w-2 h-2 rounded-full bg-[#D4AF37]/30"></div>
                     </div>
-                    <div id="queueContainer" class="flex-grow overflow-y-auto p-4 space-y-3 max-h-[500px]">
-                        <div class="text-center py-10 text-gray-400 text-sm italic">Kosong</div>
+                    <div id="queueContainer" class="flex-grow overflow-y-auto p-6 space-y-4 max-h-[550px] custom-scrollbar">
+                        <div class="text-center py-20 text-gray-600 text-xs tracking-widest uppercase">No Bookings</div>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Gallery Section -->
-        <div class="mt-12">
-            <div class="flex items-center justify-between mb-6">
-                <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
-                    <i class="fas fa-images text-indigo-500"></i> Hasil Foto Hari Ini
-                </h2>
-                <button onclick="clearGallery()" class="text-sm text-red-500 hover:underline">Hapus Semua</button>
+        <div class="mt-20 px-4">
+            <div class="flex items-end justify-between mb-10">
+                <div>
+                    <h2 class="text-4xl premium-font gold-text mb-2">The Collection</h2>
+                    <p class="text-xs text-gray-500 tracking-[0.3em] uppercase">Private Gallery Archives</p>
+                </div>
+                <button onclick="clearGallery()" class="text-[10px] uppercase tracking-widest text-red-500/70 hover:text-red-500 transition-colors">Clear Archives</button>
             </div>
-            <div id="photoGallery" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                <!-- Captured photos will appear here -->
+            <div id="photoGallery" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <!-- Captured photos -->
             </div>
         </div>
     </main>
 
-    <!-- Hidden Canvas for capturing -->
     <canvas id="captureCanvas" class="hidden"></canvas>
-    
-    <!-- Audio -->
     <audio id="bellSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3"></audio>
     <audio id="shutterSound" src="https://assets.mixkit.co/active_storage/sfx/133/133-preview.mp3"></audio>
 
@@ -221,7 +285,6 @@
         let finishedCount = 0;
         let videoStream = null;
 
-        // Elements
         const queueContainer = document.getElementById('queueContainer');
         const timerDisplay = document.getElementById('timer');
         const currentCustomerName = document.getElementById('currentCustomerName');
@@ -235,17 +298,16 @@
         const statusDot = document.getElementById('statusDot');
         const sessionStatus = document.getElementById('sessionStatus');
 
-        // Camera Management
         async function initCamera() {
             try {
                 videoStream = await navigator.mediaDevices.getUserMedia({ 
-                    video: { width: 1280, height: 720 }, 
+                    video: { width: 1920, height: 1080 }, 
                     audio: false 
                 });
                 cameraPreview.srcObject = videoStream;
             } catch (err) {
-                console.error("Error access camera:", err);
-                alert("Tidak dapat mengakses kamera. Pastikan izin kamera sudah diberikan.");
+                console.error("Camera error:", err);
+                alert("The camera could not be initialized. Please check permissions.");
             }
         }
 
@@ -256,7 +318,6 @@
             }
         }
 
-        // Core Functions
         function formatTime(seconds) {
             const mins = Math.floor(seconds / 60);
             const secs = seconds % 60;
@@ -264,20 +325,19 @@
         }
 
         function updateUI() {
-            // Queue
             if (queue.length === 0) {
-                queueContainer.innerHTML = '<div class="text-center py-10 text-gray-400 text-sm italic">Kosong</div>';
+                queueContainer.innerHTML = '<div class="text-center py-20 text-gray-600 text-[10px] tracking-[0.3em] uppercase">No Bookings</div>';
             } else {
                 queueContainer.innerHTML = queue.map((item, index) => `
-                    <div class="flex items-center justify-between p-3 bg-white border border-gray-100 rounded-xl shadow-sm">
-                        <div class="flex items-center gap-3">
-                            <span class="w-6 h-6 flex items-center justify-center rounded-full bg-indigo-50 text-indigo-600 font-bold text-xs">${index + 1}</span>
+                    <div class="flex items-center justify-between p-5 bg-white/5 border border-white/5 rounded-3xl hover:border-[#D4AF37]/20 transition-all group">
+                        <div class="flex items-center gap-4">
+                            <span class="text-[10px] font-bold text-[#D4AF37]/50">${(index + 1).toString().padStart(2, '0')}</span>
                             <div>
-                                <p class="font-bold text-gray-800 text-sm leading-none mb-1">${item.name}</p>
-                                <p class="text-[10px] text-gray-400 uppercase font-bold">${item.duration} MIN</p>
+                                <p class="font-bold text-gray-200 text-sm tracking-wide group-hover:text-white transition-colors">${item.name}</p>
+                                <p class="text-[9px] text-gray-500 uppercase tracking-widest mt-1">${item.duration} MIN SESSION</p>
                             </div>
                         </div>
-                        <button onclick="removeFromQueue(${index})" class="text-gray-300 hover:text-red-500"><i class="fas fa-times"></i></button>
+                        <button onclick="removeFromQueue(${index})" class="text-gray-600 hover:text-red-400 transition-colors px-2"><i class="fas fa-times-circle text-xs"></i></button>
                     </div>
                 `).join('');
             }
@@ -299,7 +359,7 @@
             const name = document.getElementById('customerName').value.trim();
             const duration = parseInt(document.getElementById('sessionDuration').value);
             
-            if (!name) return alert("Nama harus diisi!");
+            if (!name) return;
             
             queue.push({ id: Date.now(), name, duration });
             document.getElementById('customerName').value = "";
@@ -312,12 +372,11 @@
         }
 
         async function nextInQueue() {
-            if (queue.length === 0) return alert("Antrean kosong!");
+            if (queue.length === 0) return;
             if (currentSession && isRunning) {
-                if (!confirm("Sesi sedang berjalan. Ganti ke antrean berikutnya?")) return;
+                if (!confirm("A session is currently in progress. Proceed to the next guest?")) return;
             }
 
-            // Cleanup previous
             clearInterval(timerInterval);
             isRunning = false;
             
@@ -326,11 +385,11 @@
             
             timerDisplay.textContent = formatTime(timeLeft);
             timerDisplay.classList.remove('text-red-500');
-            startBtnText.textContent = "Mulai Sesi";
+            startBtnText.textContent = "Initiate Session";
             captureBtn.disabled = true;
             
-            statusDot.className = "w-3 h-3 rounded-full bg-blue-500";
-            sessionStatus.textContent = "Ready";
+            statusDot.className = "w-2 h-2 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(96,165,250,0.5)]";
+            sessionStatus.textContent = "Guest Ready";
 
             await initCamera();
             updateUI();
@@ -343,21 +402,20 @@
             if (isRunning) {
                 clearInterval(timerInterval);
                 isRunning = false;
-                startBtnText.textContent = "Lanjutkan";
-                statusDot.className = "w-3 h-3 rounded-full bg-yellow-500";
+                startBtnText.textContent = "Resume Session";
+                statusDot.className = "w-2 h-2 rounded-full bg-yellow-400";
                 sessionStatus.textContent = "Paused";
                 captureBtn.disabled = true;
             } else {
                 isRunning = true;
-                startBtnText.textContent = "Jeda";
-                statusDot.className = "w-3 h-3 rounded-full bg-green-500 animate-pulse";
-                sessionStatus.textContent = "Live Session";
+                startBtnText.textContent = "Pause Session";
+                statusDot.className = "w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_15px_rgba(52,211,153,0.5)]";
+                sessionStatus.textContent = "Live Broadcast";
                 captureBtn.disabled = false;
 
                 timerInterval = setInterval(() => {
                     timeLeft--;
                     timerDisplay.textContent = formatTime(timeLeft);
-
                     if (timeLeft <= 10) timerDisplay.classList.add('text-red-500');
                     if (timeLeft <= 0) finishSession();
                 }, 1000);
@@ -367,10 +425,9 @@
         function takePhoto() {
             if (!isRunning) return;
 
-            // Flash effect
             const flash = document.getElementById('flashEffect');
             flash.style.opacity = "1";
-            setTimeout(() => flash.style.opacity = "0", 100);
+            setTimeout(() => flash.style.opacity = "0", 150);
             
             document.getElementById('shutterSound').play();
 
@@ -378,7 +435,6 @@
             captureCanvas.width = cameraPreview.videoWidth;
             captureCanvas.height = cameraPreview.videoHeight;
             
-            // Draw mirrored image
             ctx.translate(captureCanvas.width, 0);
             ctx.scale(-1, 1);
             ctx.drawImage(cameraPreview, 0, 0);
@@ -391,9 +447,11 @@
             const div = document.createElement('div');
             div.className = "relative group";
             div.innerHTML = `
-                <img src="${dataUrl}" class="photo-thumbnail shadow-md" onclick="downloadImage('${dataUrl}')">
-                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-xl pointer-events-none">
-                    <i class="fas fa-download text-white"></i>
+                <img src="${dataUrl}" class="photo-thumbnail shadow-2xl" onclick="downloadImage('${dataUrl}')">
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center rounded-[1rem] pointer-events-none backdrop-blur-[2px]">
+                    <div class="bg-white/10 p-3 rounded-full border border-white/20">
+                        <i class="fas fa-download text-[#D4AF37]"></i>
+                    </div>
                 </div>
             `;
             photoGallery.prepend(div);
@@ -402,12 +460,12 @@
         function downloadImage(url) {
             const link = document.createElement('a');
             link.href = url;
-            link.download = `photo-${Date.now()}.png`;
+            link.download = `Elite-Capture-${Date.now()}.png`;
             link.click();
         }
 
         function clearGallery() {
-            if(confirm("Hapus semua foto?")) photoGallery.innerHTML = "";
+            if(confirm("Confirm deletion of all archives?")) photoGallery.innerHTML = "";
         }
 
         function finishSession() {
@@ -418,12 +476,11 @@
             stopCamera();
             updateUI();
             
-            statusDot.className = "w-3 h-3 rounded-full bg-gray-400";
-            sessionStatus.textContent = "Standby";
+            statusDot.className = "w-2 h-2 rounded-full bg-gray-600";
+            sessionStatus.textContent = "Awaiting Signal";
             timerDisplay.textContent = "00:00";
         }
 
-        // Enter key support
         document.getElementById('customerName').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') addToQueue();
         });
